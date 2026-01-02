@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutie Maanya 🥺💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(to bottom, #ffe6f0, #ffd1e8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#333;
+}
+
+/* MAIN CONTAINER */
+.container{
+  text-align:center;
+}
+
+/* LINE 1 */
+.line1{
+  font-size:26px;
+  opacity:0;
+  animation:fadeIn 1s ease forwards;
+}
+
+/* LINE 2 */
+.line2{
+  margin-top:12px;
+  font-size:38px;
+  opacity:0;
+  animation:slideUp 1s ease forwards;
+  animation-delay:1s;
+}
+
+/* LINE 3 – MAIN CUTE TEXT */
+.line3{
+  margin-top:18px;
+  font-size:70px;
+  font-weight:800;
+  color:#ff5fa2;
+  opacity:0;
+  animation:popCute 1.2s ease forwards;
+  animation-delay:2.1s;
+}
+
+/* CUTE EMOJI BOUNCE */
+.emoji{
+  display:inline-block;
+  animation:bounce 0.6s infinite alternate;
+}
+
+/* SPARKLES */
+.sparkle{
+  position:fixed;
+  font-size:18px;
+  animation:float 4s linear infinite;
+  opacity:0.7;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes popCute{
+  0%{opacity:0; transform:scale(0);}
+  70%{transform:scale(1.15);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-10px);}
+}
+
+@keyframes float{
+  to{transform:translateY(-110vh);}
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  .line3{ font-size:45px; }
+  .line2{ font-size:26px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="line1">😌 Okay okay… enough of that attitude</div>
+  <div class="line2">because now it’s time to meet the real star 💫</div>
+  <div class="line3">
+    <span class="emoji">😼</span>
+    CUTIE&nbsp;MAANYA
+    <span class="emoji">💗</span>
+  </div>
+</div>
+
+<script>
+/* SPARKLE EFFECT */
+const sparkles = ["✨","💫","💖"];
+setInterval(()=>{
+  const s = document.createElement("span");
+  s.className = "sparkle";
+  s.innerText = sparkles[Math.floor(Math.random()*sparkles.length)];
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = "100vh";
+  s.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+},600);
+
+/* AUTO REDIRECT (CHANGE PAGE NAME AS NEEDED) */
+setTimeout(()=>{
+  window.location.href = "cutie-photo.html";
+}, 5500);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutie Maanya 🥺💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(to bottom, #ffe6f0, #ffd1e8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#444;
+}
+
+/* CONTAINER */
+.container{
+  text-align:center;
+  animation:fadeIn 1.2s ease forwards;
+}
+
+/* MESSAGE */
+.message{
+  font-size:26px;
+  margin-bottom:20px;
+}
+
+.message span{
+  color:#ff5fa2;
+  font-weight:800;
+}
+
+/* PHOTO */
+.photo{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid #fff;
+  box-shadow:0 0 30px rgba(255,95,162,0.6);
+  animation:popIn 1.2s ease forwards;
+}
+
+/* CAPTION */
+.caption{
+  margin-top:18px;
+  font-size:20px;
+  color:#ff5fa2;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-40px;
+  font-size:22px;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes popIn{
+  0%{transform:scale(0);}
+  70%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh);}
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  .photo{
+    width:200px;
+    height:200px;
+  }
+  .message{
+    font-size:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="message">
+    Okay okay   
+    now let’s talk about the  
+    <span>Cutest Version 🥺💗</span>
+  </div>
+
+  <!-- CHANGE IMAGE NAME IF NEEDED -->
+  <img src="cutie.jpeg" alt="Cutie Maanya" class="photo">
+
+  <div class="caption">
+    Soft smile, pure heart 💕
+  </div>
+</div>
+
+<script>
+/* AUTO REDIRECT TO NEXT PAGE */
+setTimeout(()=>{
+  window.location.href = "together-photo.html"; 
+  // or "together-photo.html" if that page is photo
+}, 6000);
+</script>
+
+</body>
+</html>

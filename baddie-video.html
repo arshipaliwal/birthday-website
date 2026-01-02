@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baddie Maanya 😈🔥</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* VIDEO */
+video{
+  width:100%;
+  max-height:100vh;
+  height:auto;
+  background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<video 
+  id="baddieVideo"
+  src="baddie.mp4"
+  autoplay
+  muted
+  playsinline
+  controls
+></video>
+
+<script>
+/* 🔗 AUTO LINK TO CUTIE INTRO PAGE */
+const video = document.getElementById("baddieVideo");
+
+video.onended = () => {
+  window.location.href = "cutie-intro.html";
+};
+</script>
+
+</body>
+</html>

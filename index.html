@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Begins 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(12px);
+  padding:50px;
+  border-radius:30px;
+  box-shadow:0 0 40px rgba(255,0,100,0.6);
+  animation:fadeIn 2s ease;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+  color:#fff;
+  text-shadow:0 0 15px #ff4d6d;
+  margin-bottom:20px;
+}
+
+h2{
+  color:#fff;
+  font-size:26px;
+  margin-bottom:25px;
+}
+
+#countdown{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.time-box{
+  background:rgba(255,255,255,0.3);
+  padding:18px 22px;
+  border-radius:18px;
+  min-width:95px;
+  box-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+.time-box span{
+  display:block;
+  font-size:34px;
+  font-weight:600;
+  color:#fff;
+}
+
+.time-box small{
+  font-size:14px;
+  color:#fff;
+}
+
+.note{
+  margin-top:20px;
+  color:#fff;
+  font-size:18px;
+}
+
+/* Skip Button */
+.skip-btn{
+  margin-top:30px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ff85a1);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,77,109,0.6);
+  transition:all 0.3s ease;
+}
+
+.skip-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px rgba(255,77,109,0.9);
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-100px) rotate(0deg);}
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Today is my favourite person’s birthday 💖</h1>
+  <h2>HAPPY BIRTHDAY MAANYA 💖</h2>
+  <h3>The celebration begins in…</h3>
+
+  <div id="countdown">
+    <div class="time-box">
+      <span id="days">00</span>
+      <small>Days</small>
+    </div>
+    <div class="time-box">
+      <span id="hours">00</span>
+      <small>Hours</small>
+    </div>
+    <div class="time-box">
+      <span id="minutes">00</span>
+      <small>Minutes</small>
+    </div>
+    <div class="time-box">
+      <span id="seconds">00</span>
+      <small>Seconds</small>
+    </div>
+  </div>
+
+  
+
+  <button class="skip-btn" onclick="skipCountdown()">Skip Countdown 🎉</button>
+</div>
+
+<script>
+/* 🎂 Birthday Date */
+const birthdayDate = new Date("2026-01-04T00:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = birthdayDate - now;
+
+  if (diff <= 0) {
+    window.location.href = "celebration.html";
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerText =
+    Math.floor((diff / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").innerText =
+    Math.floor((diff / (1000 * 60)) % 60);
+  document.getElementById("seconds").innerText =
+    Math.floor((diff / 1000) % 60);
+}, 1000);
+
+/* Skip Function */
+function skipCountdown(){
+  window.location.href = "celebration.html";
+}
+
+/* Confetti */
+const colors=["#ff0a54","#ff477e","#ffd166","#06d6a0","#4cc9f0"];
+for(let i=0;i<140;i++){
+  const c=document.createElement("div");
+  c.classList.add("confetti");
+  c.style.left=Math.random()*100+"vw";
+  c.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDuration=(Math.random()*3+2)+"s";
+  c.style.opacity=Math.random();
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>

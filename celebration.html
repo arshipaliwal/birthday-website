@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎆</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at bottom, #1a0033, #000);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Fireworks Canvas */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+}
+
+/* Main Card */
+.wrapper{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(15px);
+  padding:50px;
+  border-radius:35px;
+  box-shadow:0 0 50px rgba(255,0,150,0.7);
+  animation:fadeIn 2s ease;
+  max-width:600px;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:68px;
+  color:#fff;
+  text-shadow:0 0 20px #ff66cc;
+  margin-bottom:15px;
+}
+
+/* Photo */
+.photo{
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid rgba(255,255,255,0.85);
+  box-shadow:0 0 35px rgba(255,255,255,0.9);
+  margin:20px 0;
+}
+
+/* Message */
+.message{
+  color:#fff;
+  font-size:19px;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+/* Continue Button */
+.next-btn{
+  margin-top:30px;
+  padding:14px 42px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ff85a1);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 22px rgba(255,77,109,0.7);
+  transition:0.3s;
+}
+
+.next-btn:hover{
+  transform:scale(1.1);
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Fireworks Canvas -->
+<canvas id="fireworks"></canvas>
+
+<!-- Content -->
+<div class="wrapper">
+  <h1>Happy Birthday 💖</h1>
+
+  <!-- CHANGE IMAGE NAME IF NEEDED -->
+  <img src="her-photo.jpg.jpeg" class="photo" alt="Birthday Girl">
+
+  <div class="message">
+    Today is all about celebrating you ✨<br>
+    Your smile, your kindness, and the joy you bring<br>
+    into everyone’s life 💫<br><br>
+    This is just the beginning… 🎉<br>
+    I love you my drama queen and princess
+  </div>
+
+  <!-- LINK TO THIRD PAGE -->
+  <button class="next-btn" onclick="goNext()">Continue 💖</button>
+</div>
+
+<script>
+/* ---------- FIREWORKS SCRIPT ---------- */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.radius = Math.random() * 2 + 1;
+    this.color = `hsl(${Math.random()*360},100%,60%)`;
+    this.vx = Math.random() * 6 - 3;
+    this.vy = Math.random() * 6 - 3;
+    this.life = 60;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life--;
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+  }
+}
+
+function explode(x, y) {
+  for (let i = 0; i < 50; i++) {
+    particles.push(new Particle(x, y));
+  }
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.2)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.update();
+    p.draw();
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+setInterval(() => {
+  explode(
+    Math.random() * canvas.width,
+    Math.random() * canvas.height / 2
+  );
+}, 800);
+
+animate();
+
+window.onresize = () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+
+/* ---------- LINK TO THIRD PAGE ---------- */
+function goNext(){
+  window.location.href = "special.html";
+}
+</script>
+
+</body>
+</html>

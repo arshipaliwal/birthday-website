@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baddie Maanya 😈</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #000000, #2b0033);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* MAIN CONTAINER */
+.container{
+  text-align:center;
+  animation:fadeIn 1s ease forwards;
+}
+
+/* TEXT */
+.line1{
+  font-size:30px;
+  letter-spacing:4px;
+  margin-bottom:15px;
+  opacity:0;
+  animation:slideDown 1s ease forwards;
+}
+
+.line2{
+  font-size:80px;
+  font-weight:900;
+  color:#ff3ecf;
+  text-shadow:0 0 25px rgba(255,62,207,0.8);
+  opacity:0;
+  animation:popIn 1s ease forwards;
+  animation-delay:1s;
+}
+
+/* SHAKE EMOJI */
+.emoji{
+  display:inline-block;
+  animation:emojiShake 0.6s infinite alternate;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes slideDown{
+  from{opacity:0; transform:translateY(-50px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes popIn{
+  0%{opacity:0; transform:scale(0);}
+  70%{transform:scale(1.15);}
+  100%{opacity:1; transform:scale(1);}
+}
+
+@keyframes emojiShake{
+  from{transform:rotate(-10deg);}
+  to{transform:rotate(10deg);}
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  .line1{ font-size:22px; }
+  .line2{ font-size:48px; }
+}
+</style>
+</head>
+
+<script>
+const video = document.getElementById("baddieVideo");
+
+video.onended = () => {
+  window.location.href = "cutie-intro.html";
+};
+</script>
+
+
+<body>
+
+<div class="container">
+  <div class="line1">✨ NOW PRESENTING ✨</div>
+  <div class="line2">
+    <span class="emoji">😈</span>
+    BADDIE&nbsp;MAANYA
+    <span class="emoji">🔥</span>
+  </div>
+</div>
+
+<script>
+/* AUTO REDIRECT TO VIDEO PAGE */
+setTimeout(()=>{
+  window.location.href = "baddie-video.html";
+}, 5000);
+</script>
+
+</body>
+</html>

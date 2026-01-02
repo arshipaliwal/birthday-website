@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maanya 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:200vh;
+  background: linear-gradient(to bottom, #87ceeb, #ffe4b5);
+  transition: background 1.5s ease;
+  overflow-x:hidden;
+}
+
+/* NAME SECTION */
+.section-name{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.name{
+  font-family:'Great Vibes', cursive;
+  font-size:110px;
+  color:#ff4d6d;
+  letter-spacing:12px;
+  text-shadow:0 0 30px rgba(255,77,109,0.9);
+}
+
+.cursor{
+  font-size:90px;
+  animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+
+.scroll{
+  margin-top:30px;
+  font-size:18px;
+  color:#444;
+}
+
+/* MESSAGE SECTION */
+.section-special{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+.message-box{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(14px);
+  padding:45px;
+  border-radius:35px;
+  max-width:850px;
+  text-align:center;
+}
+
+h2{
+  font-size:38px;
+  color:#fff;
+  margin-bottom:25px;
+}
+
+#typing{
+  font-size:21px;
+  line-height:1.9;
+  color:#fff;
+}
+
+/* NIGHT MODE */
+.night{
+  background: linear-gradient(to bottom, #0b132b, #000);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bg-music" src="music.mp3.mp3" autoplay></audio>
+
+<!-- NAME -->
+<section class="section-name">
+  <div class="name">
+    <span id="nameText"></span><span class="cursor">|</span>
+  </div>
+  <div class="scroll">Scroll down ↓</div>
+</section>
+
+<!-- MESSAGE -->
+<section class="section-special">
+  <div class="message-box">
+    <h2>Why You Are Special 💖</h2>
+    <div id="typing"></div>
+  </div>
+</section>
+
+<script>
+/* MUSIC */
+const music = document.getElementById("bg-music");
+music.volume = 0.6;
+music.play().catch(()=>{});
+
+/* NAME ANIMATION */
+const name = "MAANYA";
+let n = 0;
+function typeName(){
+  if(n < name.length){
+    document.getElementById("nameText").innerHTML += name[n];
+    n++;
+    setTimeout(typeName, 450);
+  }
+}
+typeName();
+
+/* DAY → NIGHT */
+window.addEventListener("scroll",()=>{
+  if(window.scrollY > window.innerHeight/2){
+    document.body.classList.add("night");
+  }else{
+    document.body.classList.remove("night");
+  }
+});
+
+/* MESSAGE TYPING */
+const text =
+"You are special because you bring comfort without trying, " +
+"and happiness without effort. " +
+"You make people feel heard, valued, and safe just by being yourself. " +
+"Your smile heals, your presence calms, and your heart is pure gold. " +
+"Never forget how deeply loved and special you truly are 💖";
+
+let i = 0;
+function typeText(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text[i];
+    i++;
+    setTimeout(typeText, 80);
+  } else {
+    // stop music
+    music.pause();
+
+    // redirect to dance intro page
+    setTimeout(()=>{
+      window.location.href = "dancer-intro.html";
+    }, 1500);
+  }
+}
+
+/* Start typing when visible */
+const observer = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    typeText();
+    observer.disconnect();
+  }
+});
+observer.observe(document.querySelector(".section-special"));
+</script>
+
+</body>
+</html>

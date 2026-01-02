@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maanya – The Dancer 💃</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background: linear-gradient(to bottom, #000000, #1a0033);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:50px 20px;
+}
+
+/* TITLE */
+.title{
+  font-family:'Great Vibes', cursive;
+  font-size:80px;
+  color:#ff85c1;
+  margin-bottom:10px;
+  text-align:center;
+}
+
+.subtitle{
+  font-size:20px;
+  opacity:0.85;
+  margin-bottom:40px;
+  text-align:center;
+}
+
+/* SECTION */
+.section{
+  width:100%;
+  max-width:900px;
+  margin-bottom:60px;
+  text-align:center;
+}
+
+/* MESSAGE */
+.message{
+  font-size:26px;
+  margin-bottom:20px;
+  color:#ffd6e8;
+}
+
+/* VIDEO CONTAINER */
+.video-wrapper{
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,105,180,0.4);
+}
+
+video{
+  width:100%;
+  height:auto;          /* keeps original aspect ratio */
+  border-radius:20px;
+  outline:none;
+}
+
+/* BUTTON */
+.next-btn{
+  margin-top:30px;
+  padding:14px 40px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ff85a1);
+  color:#fff;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,77,109,0.7);
+  transition:0.3s;
+}
+
+.next-btn:hover{
+  transform:scale(1.08);
+}
+
+/* HIDDEN SECTIONS */
+.hidden{
+  display:none;
+  animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TITLE -->
+<div class="title">Maanya 💃</div>
+<div class="subtitle">Grace • Passion • Expression</div>
+
+<!-- VIDEO 1 -->
+<div class="section">
+  <div class="message">
+    BEST DANCER ✨
+  </div>
+
+  <div class="video-wrapper">
+    <video src="dance1.mp4" controls autoplay></video>
+  </div>
+
+  <button class="next-btn" onclick="showSection(2)">
+    Next Performance 💖
+  </button>
+</div>
+
+<!-- VIDEO 2 -->
+<div class="section hidden" id="section2">
+  <div class="message">
+    VIBE CHECK 💫
+  </div>
+
+  <div class="video-wrapper">
+    <video src="dance2.mp4" controls></video>
+  </div>
+
+  <button class="next-btn" onclick="showSection(3)">
+    One More ✨
+  </button>
+</div>
+
+<!-- VIDEO 3 -->
+<div class="section hidden" id="section3">
+  <div class="message">
+    BEST TRIO 🔥
+  </div>
+
+  <div class="video-wrapper">
+    <video src="dance3.mp4" controls></video>
+  </div>
+
+  <button class="next-btn" onclick="showSection(4)">
+    Final Performance 💃
+  </button>
+</div>
+
+<!-- VIDEO 4 -->
+<div class="section hidden" id="section4">
+  <div class="message">
+    MASTI TIME💖
+  </div>
+
+  <div class="video-wrapper">
+    <video src="dance4.mp4" controls></video>
+  </div>
+</div>
+
+<script>
+function showSection(num){
+  const section = document.getElementById("section" + num);
+  section.classList.remove("hidden");
+  section.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
